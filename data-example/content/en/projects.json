@@ -1,0 +1,15 @@
+{
+  "items": [
+    {
+      "title": "Personal Resume Site",
+      "description": "A clean and minimal resume website that can be deployed anywhere.",
+      "tags": ["Next.js", "TypeScript", "Tailwind CSS"],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/johndoe/resume-site"
+        }
+      ]
+    }
+  ]
+}

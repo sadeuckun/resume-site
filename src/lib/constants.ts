@@ -1,0 +1,27 @@
+export const SUPPORTED_PLATFORMS = [
+  "github",
+  "linkedin",
+  "medium",
+  "youtube",
+  "x",
+  "instagram",
+  "dribbble",
+  "behance",
+  "stackoverflow",
+  "devto",
+  "hashnode",
+  "codepen",
+  "gitlab",
+  "bitbucket",
+  "npm",
+  "discord",
+  "telegram",
+  "whatsapp",
+  "facebook",
+  "tiktok",
+  "twitch",
+  "spotify",
+  "website",
+] as const;
+
+export type SupportedPlatform = (typeof SUPPORTED_PLATFORMS)[number];

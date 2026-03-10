@@ -1,0 +1,15 @@
+{
+  "items": [
+    {
+      "title": "Kişisel Özgeçmiş Sitesi",
+      "description": "Her yere deploy edilebilen sade bir özgeçmiş sitesi.",
+      "tags": ["Next.js", "TypeScript", "Tailwind CSS"],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/johndoe/resume-site"
+        }
+      ]
+    }
+  ]
+}

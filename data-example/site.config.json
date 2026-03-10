@@ -1,0 +1,42 @@
+{
+  "name": "John Doe",
+  "title": "Software Developer",
+  "email": "john.doe@example.com",
+  "profileImage": "/images/profile.jpg",
+  "favicon": "/favicon.png",
+  "defaultLanguage": "en",
+  "availableLanguages": [
+    "en",
+    "tr"
+  ],
+  "enabledSections": [
+    "hero",
+    "about",
+    "experience",
+    "education",
+    "skills",
+    "projects",
+    "certifications",
+    "contact"
+  ],
+  "socialLinks": [
+    {
+      "platform": "github",
+      "url": "https://github.com/johndoe"
+    },
+    {
+      "platform": "linkedin",
+      "url": "https://www.linkedin.com/in/johndoe"
+    }
+  ],
+  "analytics": {
+    "googleAnalyticsId": ""
+  },
+  "cvFiles": {
+    "default": "/cv/cv-default.pdf"
+  },
+  "theme": {
+    "lightThemePaletteId": "light-default",
+    "darkThemePaletteId": "dark-default"
+  }
+}

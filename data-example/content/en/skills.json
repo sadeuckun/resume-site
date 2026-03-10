@@ -1,0 +1,16 @@
+{
+  "categories": [
+    {
+      "category": "Backend",
+      "items": "Node.js, FastAPI, REST APIs"
+    },
+    {
+      "category": "Frontend",
+      "items": "React, Next.js, Tailwind CSS"
+    },
+    {
+      "category": "Tools",
+      "items": "Git, Docker, Linux"
+    }
+  ]
+}

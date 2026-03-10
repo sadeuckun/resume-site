@@ -1,0 +1,21 @@
+{
+  "items": [
+    {
+      "title": "Yazılım Geliştirici",
+      "company": "Örnek Şirket",
+      "period": "2022 - Günümüz",
+      "description": "Web uygulamaları geliştiriyorum.",
+      "projects": [
+        {
+          "name": "Özgeçmiş Sitesi",
+          "description": "Next.js ile geliştirilmiş kişisel CV ve portföy sitesi.",
+          "details": [
+            "JSON tabanlı içerik yapısı kullandı.",
+            "Çoklu dil desteği eklendi.",
+            "SEO ve performans için optimize edildi."
+          ]
+        }
+      ]
+    }
+  ]
+}

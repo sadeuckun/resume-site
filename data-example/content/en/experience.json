@@ -1,0 +1,21 @@
+{
+  "items": [
+    {
+      "title": "Software Developer",
+      "company": "Example Company",
+      "period": "2022 - Present",
+      "description": "Building and maintaining web applications.",
+      "projects": [
+        {
+          "name": "Resume Website",
+          "description": "A personal resume and portfolio site built with Next.js.",
+          "details": [
+            "Implemented a JSON-driven content system.",
+            "Added multi-language support.",
+            "Optimized for SEO and performance."
+          ]
+        }
+      ]
+    }
+  ]
+}
