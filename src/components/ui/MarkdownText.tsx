@@ -3,10 +3,12 @@ import type { ReactNode } from "react";
 interface MarkdownTextProps {
   text: string;
   className?: string;
+  as?: "p" | "span" | "div";
 }
 
-export function MarkdownText({ text, className }: MarkdownTextProps) {
+export function MarkdownText({ text, className, as = "p" }: MarkdownTextProps) {
   const nodes: ReactNode[] = [];
+  const Element = as;
 
   const parts = text.split(/\*\*([^*]+)\*\*/g);
 
@@ -25,10 +27,5 @@ export function MarkdownText({ text, className }: MarkdownTextProps) {
     }
   }
 
-  return (
-    <p className={className}>
-      {nodes}
-    </p>
-  );
+  return <Element className={className}>{nodes}</Element>;
 }
-

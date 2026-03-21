@@ -2,6 +2,7 @@ import type { EducationContent } from "@/lib/types";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { GraduationIcon } from "@/components/ui/Icons";
 import { MarkdownText } from "@/components/ui/MarkdownText";
+import { fallbackListKey } from "@/lib/listKeys";
 
 interface EducationProps {
   content: EducationContent;
@@ -13,9 +14,12 @@ export function Education({ content, title }: EducationProps) {
     <section className="py-5">
       <SectionHeader icon={<GraduationIcon />} title={title} />
       <div className="space-y-3">
-        {content.items.map((item) => (
+        {content.items.map((item, index) => (
           <div
-            key={item.institution}
+            key={
+              item.id ||
+              fallbackListKey([item.institution, item.degree, item.period], index)
+            }
             className="group flex items-start justify-between gap-4"
           >
             <div className="flex-1 min-w-0">

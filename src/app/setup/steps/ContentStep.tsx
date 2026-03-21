@@ -25,6 +25,9 @@ interface ContentStepProps {
   uiLang: SetupUiLang;
 }
 
+const createId = () =>
+  `id-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+
 export function ContentStep({
   section,
   formData,
@@ -172,12 +175,14 @@ export function ContentStep({
   const renderExperience = (lang: string) => {
     const value = langContentFor(lang) as {
       items?: {
+        id?: string;
         title?: string;
         company?: string;
         period?: string;
         description?: string;
         badge?: string;
         projects?: {
+          id?: string;
           name?: string;
           description?: string;
           details?: string[];
@@ -195,6 +200,7 @@ export function ContentStep({
           syncOrderForArrayField("experience", "items", lang, next)
         }
         createItem={() => ({
+          id: createId(),
           title: "",
           company: "",
           period: "",
@@ -204,7 +210,7 @@ export function ContentStep({
         addLabel={labels.experience.addExperience}
         renderItem={({ item, index, updateItem, remove, dragHandleProps }) => (
           <div
-            key={index}
+            key={item.id || index}
             className="border border-border rounded-md p-3 space-y-3"
           >
             <div className="flex justify-between items-center gap-2">
@@ -273,6 +279,7 @@ export function ContentStep({
               items={item.projects || []}
               onChange={(projects) => updateItem({ projects })}
               createItem={() => ({
+                id: createId(),
                 name: "",
                 description: "",
                 details: [],
@@ -281,7 +288,7 @@ export function ContentStep({
               sortable
               renderItem={({ item: project, index: pIndex, updateItem: updateProject, remove: removeProject, dragHandleProps }) => (
                 <div
-                  key={pIndex}
+                  key={project.id || pIndex}
                   className="border border-border rounded-md p-3 space-y-3 bg-secondary/20"
                 >
                   <div className="flex justify-between items-center gap-2">
@@ -364,6 +371,7 @@ export function ContentStep({
   const renderEducation = (lang: string) => {
     const value = langContentFor(lang) as {
       items?: {
+        id?: string;
         degree?: string;
         institution?: string;
         period?: string;
@@ -381,6 +389,7 @@ export function ContentStep({
           syncOrderForArrayField("education", "items", lang, next)
         }
         createItem={() => ({
+          id: createId(),
           degree: "",
           institution: "",
           period: "",
@@ -389,7 +398,7 @@ export function ContentStep({
         addLabel={labels.education.addEducation}
         renderItem={({ item, index, updateItem, remove, dragHandleProps }) => (
           <div
-            key={index}
+            key={item.id || index}
             className="border border-border rounded-md p-3 space-y-3"
           >
             <div className="flex justify-between items-center gap-2">
@@ -453,7 +462,7 @@ export function ContentStep({
 
   const renderSkills = (lang: string) => {
     const value = langContentFor(lang) as {
-      categories?: { category?: string; items?: string }[];
+      categories?: { id?: string; category?: string; items?: string }[];
     };
     const categories = value.categories || [];
 
@@ -464,11 +473,11 @@ export function ContentStep({
         onChange={(next) =>
           syncOrderForArrayField("skills", "categories", lang, next)
         }
-        createItem={() => ({ category: "", items: "" })}
+        createItem={() => ({ id: createId(), category: "", items: "" })}
         addLabel={labels.skills.addCategory}
         renderItem={({ item, index, updateItem, remove, dragHandleProps }) => (
           <div
-            key={index}
+            key={item.id || index}
             className="border border-border rounded-md p-3 space-y-3"
           >
             <div className="flex justify-between items-center gap-2">
@@ -518,10 +527,11 @@ export function ContentStep({
   const renderProjects = (lang: string) => {
     const value = langContentFor(lang) as {
       items?: {
+        id?: string;
         title?: string;
         description?: string;
         tags?: string[];
-        links?: { label?: string; url?: string }[];
+        links?: { id?: string; label?: string; url?: string }[];
       }[];
     };
 
@@ -535,6 +545,7 @@ export function ContentStep({
           syncOrderForArrayField("projects", "items", lang, next)
         }
         createItem={() => ({
+          id: createId(),
           title: "",
           description: "",
           tags: [],
@@ -543,7 +554,7 @@ export function ContentStep({
         addLabel={labels.projects.addProject}
         renderItem={({ item, index, updateItem, remove, dragHandleProps }) => (
           <div
-            key={index}
+            key={item.id || index}
             className="border border-border rounded-md p-3 space-y-3"
           >
             <div className="flex justify-between items-center gap-2">
@@ -590,25 +601,31 @@ export function ContentStep({
               <input
                 type="text"
                 value={(item.tags || []).join(", ")}
-                onChange={(e) =>
-                  updateItem({
-                    tags: e.target.value
-                      .split(",")
-                      .map((v) => v.trim())
-                      .filter(Boolean),
-                  })
-                }
+                onChange={(e) => {
+                  const raw = e.target.value;
+                  const hasTrailingComma = /,\s*$/.test(raw);
+                  const tags = raw
+                    .split(",")
+                    .map((v) => v.trim())
+                    .filter(Boolean);
+
+                  if (hasTrailingComma) {
+                    tags.push("");
+                  }
+
+                  updateItem({ tags });
+                }}
                 className="w-full px-3 py-2 text-sm border border-border rounded-md bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring/30"
               />
             </FormField>
             <DynamicList
               items={item.links || []}
               onChange={(links) => updateItem({ links })}
-              createItem={() => ({ label: "", url: "" })}
+              createItem={() => ({ id: createId(), label: "", url: "" })}
               addLabel={labels.projects.addLink}
               renderItem={({ item: link, index: lIndex, updateItem: updateLink, remove: removeLink }) => (
                 <div
-                  key={lIndex}
+                  key={link.id || lIndex}
                   className="flex items-center gap-2"
                 >
                   <input
@@ -645,7 +662,7 @@ export function ContentStep({
 
   const renderCertifications = (lang: string) => {
     const value = langContentFor(lang) as {
-      items?: { name?: string; issuer?: string }[];
+      items?: { id?: string; name?: string; issuer?: string }[];
     };
     const items = value.items || [];
 
@@ -656,11 +673,11 @@ export function ContentStep({
         onChange={(next) =>
           syncOrderForArrayField("certifications", "items", lang, next)
         }
-        createItem={() => ({ name: "", issuer: "" })}
+        createItem={() => ({ id: createId(), name: "", issuer: "" })}
         addLabel={labels.certifications.addCertification}
         renderItem={({ item, index, updateItem, remove, dragHandleProps }) => (
           <div
-            key={index}
+            key={item.id || index}
             className="border border-border rounded-md p-3 space-y-3"
           >
             <div className="flex justify-between items-center gap-2">
@@ -799,4 +816,3 @@ export function ContentStep({
     </div>
   );
 }
-

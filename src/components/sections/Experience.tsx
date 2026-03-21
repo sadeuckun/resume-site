@@ -2,6 +2,7 @@ import type { ExperienceContent } from "@/lib/types";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { BriefcaseIcon } from "@/components/ui/Icons";
 import { MarkdownText } from "@/components/ui/MarkdownText";
+import { fallbackListKey } from "@/lib/listKeys";
 
 interface ExperienceProps {
   content: ExperienceContent;
@@ -13,8 +14,13 @@ export function Experience({ content, title }: ExperienceProps) {
     <section className="py-5">
       <SectionHeader icon={<BriefcaseIcon />} title={title} />
       <div className="space-y-8">
-        {content.items.map((item) => (
-          <div key={item.company}>
+        {content.items.map((item, itemIndex) => (
+          <div
+            key={
+              item.id ||
+              fallbackListKey([item.company, item.title, item.period], itemIndex)
+            }
+          >
             <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1">
               <div>
                 <h3 className="text-base font-semibold text-foreground">
@@ -42,17 +48,29 @@ export function Experience({ content, title }: ExperienceProps) {
                   className="text-sm text-foreground/80 whitespace-pre-line"
                 />
               )}
-              {item.projects.map((project) => (
-                <div key={project.name}>
+              {item.projects.map((project, projectIndex) => (
+                <div
+                  key={
+                    project.id ||
+                    fallbackListKey(
+                      [project.name, project.description],
+                      projectIndex
+                    )
+                  }
+                >
                   <p className="text-sm">
                     <span className="font-medium text-foreground">
                       {project.name}
                     </span>
                     {project.description && (
-                      <span className="text-foreground/60 whitespace-pre-line">
-                        {" — "}
-                        {project.description}
-                      </span>
+                      <>
+                        <span className="text-foreground/60">{" — "}</span>
+                        <MarkdownText
+                          as="span"
+                          text={project.description}
+                          className="text-foreground/60 whitespace-pre-line"
+                        />
+                      </>
                     )}
                   </p>
                   <ul className="mt-1.5 space-y-1">

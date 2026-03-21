@@ -9,6 +9,9 @@ interface SocialLinksStepProps {
   uiLang: SetupUiLang;
 }
 
+const createId = () =>
+  `id-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+
 export function SocialLinksStep({
   data,
   onChange,
@@ -23,10 +26,10 @@ export function SocialLinksStep({
       sortable
       items={data.socialLinks}
       onChange={updateLinks}
-      createItem={() => ({ platform: "github", url: "" })}
+      createItem={() => ({ id: createId(), platform: "github", url: "" })}
       addLabel={labels.addSocialLink}
       renderItem={({ item, index, updateItem, remove, dragHandleProps }) => (
-        <div key={index} className="flex items-center gap-2">
+        <div key={item.id || `${item.platform}-${index}`} className="flex items-center gap-2">
           <button
             type="button"
             {...dragHandleProps}
@@ -65,4 +68,3 @@ export function SocialLinksStep({
     />
   );
 }
-

@@ -3,6 +3,7 @@ import type { HeroContent, SiteConfig, I18nLabels } from "@/lib/types";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
+import { fallbackListKey } from "@/lib/listKeys";
 
 interface HeroProps {
   content: HeroContent;
@@ -64,9 +65,12 @@ export function Hero({ content, config, labels, lang }: HeroProps) {
               }
             />
             <span className="w-px h-4 bg-border" />
-            {config.socialLinks.map((link) => (
+            {config.socialLinks.map((link, index) => (
               <a
-                key={link.platform}
+                key={
+                  link.id ||
+                  fallbackListKey([link.platform, link.url], index)
+                }
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"

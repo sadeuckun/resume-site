@@ -13,6 +13,23 @@ function safeReadJson<T>(path: string): T | null {
   }
 }
 
+function writeTextFileIfChanged(path: string, nextContent: string) {
+  const current =
+    existsSync(path) ? readFileSync(path, "utf-8") : null;
+
+  if (current === nextContent) {
+    return false;
+  }
+
+  writeFileSync(path, nextContent, "utf-8");
+  return true;
+}
+
+function writeJsonFileIfChanged(path: string, value: unknown) {
+  const next = JSON.stringify(value, null, 2) + "\n";
+  return writeTextFileIfChanged(path, next);
+}
+
 type SetupContent = Record<string, Record<string, unknown>>;
 
 function ensureSetupAllowed(request: NextRequest): NextResponse | null {
@@ -151,11 +168,7 @@ export async function POST(request: NextRequest) {
       },
     };
 
-    writeFileSync(
-      join(dataDir, "site.config.json"),
-      JSON.stringify(siteConfig, null, 2),
-      "utf-8"
-    );
+    writeJsonFileIfChanged(join(dataDir, "site.config.json"), siteConfig);
 
     // Generate .env.local
     const envContent = [
@@ -165,7 +178,7 @@ export async function POST(request: NextRequest) {
       `NEXT_PUBLIC_GA_ID=${data.googleAnalyticsId || ""}`,
     ].join("\n");
 
-    writeFileSync(join(process.cwd(), ".env.local"), envContent + "\n", "utf-8");
+    writeTextFileIfChanged(join(process.cwd(), ".env.local"), envContent + "\n");
 
     // Ensure content directories exist for each language
     for (const lang of data.languages) {
@@ -212,11 +225,7 @@ export async function POST(request: NextRequest) {
             ? content[lang][section]
             : defaultTemplates[section];
 
-        writeFileSync(
-          filePath,
-          JSON.stringify(sectionData, null, 2),
-          "utf-8"
-        );
+        writeJsonFileIfChanged(filePath, sectionData);
       }
     }
 
@@ -258,7 +267,7 @@ export async function POST(request: NextRequest) {
         seoDescription: nextSeoDescription,
       };
 
-      writeFileSync(i18nPath, JSON.stringify(next, null, 2), "utf-8");
+      writeJsonFileIfChanged(i18nPath, next);
     }
 
     // Create .installed marker

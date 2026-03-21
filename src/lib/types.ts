@@ -1,6 +1,7 @@
 export type Lang = string;
 
 export interface SocialLink {
+  id?: string;
   platform: string;
   url: string;
 }
@@ -48,12 +49,14 @@ export interface AboutContent {
 }
 
 export interface ExperienceProject {
+  id?: string;
   name: string;
   description: string;
   details: string[];
 }
 
 export interface ExperienceItem {
+  id?: string;
   title: string;
   company: string;
   period: string;
@@ -67,6 +70,7 @@ export interface ExperienceContent {
 }
 
 export interface EducationItem {
+  id?: string;
   degree: string;
   institution: string;
   period: string;
@@ -78,6 +82,7 @@ export interface EducationContent {
 }
 
 export interface SkillCategory {
+  id?: string;
   category: string;
   items: string;
 }
@@ -87,11 +92,13 @@ export interface SkillsContent {
 }
 
 export interface ProjectLink {
+  id?: string;
   label: string;
   url: string;
 }
 
 export interface ProjectItem {
+  id?: string;
   title: string;
   description: string;
   tags: string[];
@@ -103,6 +110,7 @@ export interface ProjectsContent {
 }
 
 export interface CertificationItem {
+  id?: string;
   name: string;
   issuer: string;
 }

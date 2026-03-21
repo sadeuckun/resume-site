@@ -112,6 +112,7 @@ export function SetupWizard() {
   const [uiLang, setUiLang] = useState<SetupUiLang>("en");
   const containerRef = useRef<HTMLDivElement | null>(null);
   const stepsContainerRef = useRef<HTMLDivElement | null>(null);
+  const saveLockRef = useRef(false);
 
   const labels = getSetupLabels(uiLang);
 
@@ -282,6 +283,11 @@ export function SetupWizard() {
     setData((prev) => ({ ...prev, ...partial }));
 
   const saveConfiguration = async () => {
+    if (saveLockRef.current) {
+      return false;
+    }
+
+    saveLockRef.current = true;
     setSaveStatus("saving");
     try {
       let profileImage = data.profileImage;
@@ -362,6 +368,7 @@ export function SetupWizard() {
       setSaveStatus("error");
       return false;
     } finally {
+      saveLockRef.current = false;
       if (saveStatus === "saving") {
         setSaveStatus((prev) => (prev === "saving" ? "idle" : prev));
       }

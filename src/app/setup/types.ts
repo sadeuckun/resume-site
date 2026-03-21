@@ -1,6 +1,7 @@
 import type { ThemePaletteId } from "../../theme/palettes";
 
 export interface SocialLink {
+  id?: string;
   platform: string;
   url: string;
 }
@@ -23,4 +24,3 @@ export interface FormData {
 }
 
 export type SetupContentState = Record<string, Record<string, unknown>>;
-
