@@ -60,7 +60,6 @@ const initialData: FormData = {
   languages: ["en", "tr"],
   defaultLanguage: "en",
   enabledSections: SECTIONS_ORDER.map((s) => s.key),
-  googleAnalyticsId: "",
   cvFiles: {},
   lightThemePaletteId: DEFAULT_LIGHT_PALETTE_ID,
   darkThemePaletteId: DEFAULT_DARK_PALETTE_ID,
@@ -81,7 +80,6 @@ interface SetupGetResponse {
     availableLanguages?: string[];
     enabledSections?: string[];
     socialLinks?: { platform: string; url: string }[];
-    analytics?: { googleAnalyticsId?: string };
     cvFiles?: Record<string, string>;
     favicon?: string;
     theme?: {
@@ -194,9 +192,6 @@ export function SetupWizard() {
             cfg.enabledSections && cfg.enabledSections.length > 0
               ? cfg.enabledSections
               : initialData.enabledSections,
-          googleAnalyticsId:
-            (cfg.analytics?.googleAnalyticsId as string) ||
-            initialData.googleAnalyticsId,
           cvFiles: cfg.cvFiles || initialData.cvFiles,
           lightThemePaletteId:
             (cfg.theme?.lightThemePaletteId as ThemePaletteId) ??

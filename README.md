@@ -62,7 +62,6 @@ cp .env.example .env.local
 NEXT_PUBLIC_LANGUAGES=en,tr
 NEXT_PUBLIC_DEFAULT_LANG=en
 NEXT_PUBLIC_SITE_URL=https://yourdomain.com
-NEXT_PUBLIC_GA_ID=
 ```
 
 3. Edit `data/site.config.json` with your personal information
@@ -91,7 +90,6 @@ For detailed installation and deployment instructions (including Vercel, GitHub 
 | `NEXT_PUBLIC_LANGUAGES` | Comma-separated language codes | `en,tr` |
 | `NEXT_PUBLIC_DEFAULT_LANG` | Default language | `en` |
 | `NEXT_PUBLIC_SITE_URL` | Production URL (for SEO) | `https://yourdomain.com` |
-| `NEXT_PUBLIC_GA_ID` | Google Analytics ID (optional) | `G-XXXXXXXXXX` |
 
 ### Site Config (`data/site.config.json`)
 
@@ -106,8 +104,7 @@ For detailed installation and deployment instructions (including Vercel, GitHub 
   "enabledSections": ["hero", "about", "experience", "education", "skills", "projects", "certifications", "contact"],
   "socialLinks": [
     { "platform": "github", "url": "https://github.com/username" }
-  ],
-  "analytics": { "googleAnalyticsId": "" }
+  ]
 }
 ```
 

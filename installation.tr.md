@@ -132,13 +132,11 @@ cp .env.example .env.local
 NEXT_PUBLIC_LANGUAGES=en,tr
 NEXT_PUBLIC_DEFAULT_LANG=en
 NEXT_PUBLIC_SITE_URL=https://alanadi.com
-NEXT_PUBLIC_GA_ID=
 ```
 
 - `NEXT_PUBLIC_LANGUAGES`: Virgülle ayrılmış dil kodları (örneğin `en,tr`).
 - `NEXT_PUBLIC_DEFAULT_LANG`: Bu dillerden biri, varsayılan dil.
 - `NEXT_PUBLIC_SITE_URL`: Production ortamında sitenin gerçek adresi (SEO için).
-- `NEXT_PUBLIC_GA_ID`: İsteğe bağlı Google Analytics kimliği.
 
 #### 6.2. `data/site.config.json` dosyasını düzenle
 
@@ -217,7 +215,6 @@ Vercel, Next.js projeleri için tasarlanmış bir hosting platformudur.
    - `NEXT_PUBLIC_LANGUAGES`
    - `NEXT_PUBLIC_DEFAULT_LANG`
    - `NEXT_PUBLIC_SITE_URL`
-   - `NEXT_PUBLIC_GA_ID` (opsiyonel)
 5. Deploy et.
 
 Notlar:
@@ -238,7 +235,6 @@ Adımlar:
    - `NEXT_PUBLIC_LANGUAGES`
    - `NEXT_PUBLIC_DEFAULT_LANG`
    - `NEXT_PUBLIC_SITE_URL`
-   - `NEXT_PUBLIC_GA_ID` (opsiyonel)
 3. Değişiklikleri `main` dalına push et.
 
 `.github/workflows/deploy-gh-pages.yml` dosyası:
@@ -493,5 +489,4 @@ Geliştiriciler veya ileri seviye kullanıcılar için özet test matrisi:
   - PM2 veya systemd, süreç çökse ya da sunucu yeniden başlasa bile uygulamayı otomatik olarak ayağa kaldırır.
   - Reverse proxy (Nginx/Caddy), trafiği 3000 portuna doğru yönlendirir.
   - HTTPS sertifikası geçerlidir ve otomatik yenileme çalışır.
-
 

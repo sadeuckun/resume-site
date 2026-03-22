@@ -15,7 +15,6 @@ export interface FormData {
   languages: string[];
   defaultLanguage: string;
   enabledSections: string[];
-  googleAnalyticsId: string;
   cvFiles: Record<string, string>;
   lightThemePaletteId: ThemePaletteId;
   darkThemePaletteId: ThemePaletteId;

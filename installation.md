@@ -133,13 +133,11 @@ Open `.env.local` and edit:
 NEXT_PUBLIC_LANGUAGES=en,tr
 NEXT_PUBLIC_DEFAULT_LANG=en
 NEXT_PUBLIC_SITE_URL=https://yourdomain.com
-NEXT_PUBLIC_GA_ID=
 ```
 
 - `NEXT_PUBLIC_LANGUAGES`: Comma-separated language codes (for example `en,tr`).
 - `NEXT_PUBLIC_DEFAULT_LANG`: One of the languages above.
 - `NEXT_PUBLIC_SITE_URL`: Your final site URL in production (for SEO).
-- `NEXT_PUBLIC_GA_ID`: Optional Google Analytics ID.
 
 #### 6.2. Edit `data/site.config.json`
 
@@ -218,7 +216,6 @@ Basic steps:
    - `NEXT_PUBLIC_LANGUAGES`
    - `NEXT_PUBLIC_DEFAULT_LANG`
    - `NEXT_PUBLIC_SITE_URL`
-   - `NEXT_PUBLIC_GA_ID` (optional)
 5. Deploy.
 
 Notes:
@@ -239,7 +236,6 @@ Steps:
    - `NEXT_PUBLIC_LANGUAGES`
    - `NEXT_PUBLIC_DEFAULT_LANG`
    - `NEXT_PUBLIC_SITE_URL`
-   - `NEXT_PUBLIC_GA_ID` (optional)
 3. Commit and push to the `main` branch.
 
 The workflow file:
@@ -482,5 +478,4 @@ For developers or advanced users, here is a test matrix:
   - PM2 or systemd correctly restarts the process on crash/reboot.
   - Reverse proxy (Nginx/Caddy) forwards traffic to port 3000.
   - HTTPS certificate is valid and auto-renew works.
-
 

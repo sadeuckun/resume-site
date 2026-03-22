@@ -3,6 +3,7 @@ import { FormField } from "../components/FormField";
 import { LangTabs } from "../components/LangTabs";
 import { getSetupLabels, type SetupUiLang } from "../i18n";
 import { useState } from "react";
+import Image from "next/image";
 
 interface PersonalInfoStepProps {
   data: FormData;
@@ -76,9 +77,11 @@ export function PersonalInfoStep({
         />
         {data.profileImage && (
           <div className="mt-2 flex items-start gap-2">
-            <img
+            <Image
               src={data.profileImage}
               alt="Profile preview"
+              width={40}
+              height={40}
               className="h-10 w-10 rounded-md border border-border object-cover bg-muted"
             />
             <p className="text-[11px] text-muted-foreground break-all">
@@ -86,15 +89,6 @@ export function PersonalInfoStep({
             </p>
           </div>
         )}
-      </FormField>
-      <FormField label={labels.googleAnalyticsLabel}>
-        <input
-          type="text"
-          value={data.googleAnalyticsId}
-          onChange={(e) => onChange({ googleAnalyticsId: e.target.value })}
-          placeholder={labels.googleAnalyticsPlaceholder}
-          className="w-full px-3 py-2 text-sm border border-border rounded-md bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/30"
-        />
       </FormField>
       <FormField label={labels.faviconLabel} helperText={labels.faviconHelper}>
         <input
@@ -105,9 +99,11 @@ export function PersonalInfoStep({
         />
         {data.faviconPath && (
           <div className="mt-2 flex items-start gap-2">
-            <img
+            <Image
               src={data.faviconPath}
               alt="Favicon preview"
+              width={32}
+              height={32}
               className="h-8 w-8 rounded border border-border object-contain bg-muted p-1"
             />
             <p className="text-[11px] text-muted-foreground break-all">

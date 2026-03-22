@@ -62,7 +62,6 @@ cp .env.example .env.local
 NEXT_PUBLIC_LANGUAGES=en,tr
 NEXT_PUBLIC_DEFAULT_LANG=en
 NEXT_PUBLIC_SITE_URL=https://alanadi.com
-NEXT_PUBLIC_GA_ID=
 ```
 
 3. `data/site.config.json` dosyasini kisisel bilgilerinizle duzenleyin
@@ -91,7 +90,6 @@ Detayli kurulum ve deploy adimlari (Vercel, GitHub Pages, Docker, VPS ve aaPanel
 | `NEXT_PUBLIC_LANGUAGES` | Virgülle ayrilmis dil kodlari | `en,tr` |
 | `NEXT_PUBLIC_DEFAULT_LANG` | Varsayilan dil | `en` |
 | `NEXT_PUBLIC_SITE_URL` | Production URL (SEO icin) | `https://alanadi.com` |
-| `NEXT_PUBLIC_GA_ID` | Google Analytics ID (istege bagli) | `G-XXXXXXXXXX` |
 
 ### Site Yapilandirmasi (`data/site.config.json`)
 
@@ -106,8 +104,7 @@ Detayli kurulum ve deploy adimlari (Vercel, GitHub Pages, Docker, VPS ve aaPanel
   "enabledSections": ["hero", "about", "experience", "education", "skills", "projects", "certifications", "contact"],
   "socialLinks": [
     { "platform": "github", "url": "https://github.com/kullaniciadi" }
-  ],
-  "analytics": { "googleAnalyticsId": "" }
+  ]
 }
 ```
 

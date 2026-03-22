@@ -18,9 +18,6 @@ export interface SiteConfig {
   availableLanguages: Lang[];
   enabledSections: SectionKey[];
   socialLinks: SocialLink[];
-  analytics: {
-    googleAnalyticsId: string;
-  };
   cvFiles?: Record<string, string>;
   theme?: {
     lightThemePaletteId: ThemePaletteId;

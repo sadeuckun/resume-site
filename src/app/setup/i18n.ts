@@ -70,8 +70,6 @@ const setupLabels = {
       profileImageLabel: "Profile Image",
       profileImageHelper:
         "Upload a JPG, PNG or WEBP image. It will be stored under public/images/ with a safe name.",
-      googleAnalyticsLabel: "Google Analytics ID (optional)",
-      googleAnalyticsPlaceholder: "G-XXXXXXXXXX",
       faviconLabel: "Favicon path",
       faviconHelper:
         "Path or URL to your favicon. For example /favicon.ico or /images/favicon.png.",
@@ -245,8 +243,6 @@ const setupLabels = {
       profileImageLabel: "Profil Görseli",
       profileImageHelper:
         "JPG, PNG veya WEBP görsel yükle. Güvenli bir isimle public/images/ altında saklanır.",
-      googleAnalyticsLabel: "Google Analytics ID (opsiyonel)",
-      googleAnalyticsPlaceholder: "G-XXXXXXXXXX",
       faviconLabel: "Favicon yolu",
       faviconHelper:
         "Favicon için yol veya URL. Örneğin /favicon.ico veya /images/favicon.png.",

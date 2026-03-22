@@ -29,9 +29,6 @@
       "url": "https://www.linkedin.com/in/johndoe"
     }
   ],
-  "analytics": {
-    "googleAnalyticsId": ""
-  },
   "cvFiles": {
     "default": "/cv/cv-default.pdf"
   },

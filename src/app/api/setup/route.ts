@@ -231,7 +231,6 @@ export async function POST(request: NextRequest) {
     }
 
     const socialLinks = normalizeSocialLinks(payload.socialLinks);
-    const googleAnalyticsId = normalizeText(payload.googleAnalyticsId, "", 64);
     const enabledSections = pickEnabledSections(payload.enabledSections);
 
     const lightThemePaletteId = normalizeText(payload.lightThemePaletteId, "light-default", 64);
@@ -267,9 +266,6 @@ export async function POST(request: NextRequest) {
       availableLanguages: languages,
       enabledSections,
       socialLinks,
-      analytics: {
-        googleAnalyticsId,
-      },
       cvFiles,
       theme: {
         lightThemePaletteId,
@@ -284,7 +280,6 @@ export async function POST(request: NextRequest) {
       `NEXT_PUBLIC_LANGUAGES=${languages.join(",")}`,
       `NEXT_PUBLIC_DEFAULT_LANG=${effectiveDefaultLang}`,
       `NEXT_PUBLIC_SITE_URL=https://yourdomain.com`,
-      `NEXT_PUBLIC_GA_ID=${googleAnalyticsId}`,
     ].join("\n");
 
     writeTextFileIfChanged(join(process.cwd(), ".env.local"), envContent + "\n");
