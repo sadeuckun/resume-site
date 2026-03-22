@@ -16,6 +16,7 @@ const setupLabels = {
       noFileSelected: "No file selected",
       current: "Current:",
       clear: "Clear",
+      preview: "Preview",
     },
     wizard: {
       title: "Resume Site Setup",
@@ -188,6 +189,7 @@ const setupLabels = {
       noFileSelected: "Dosya seçilmedi",
       current: "Mevcut:",
       clear: "Temizle",
+      preview: "Önizle",
     },
     wizard: {
       title: "Site Kurulumuna Devam Et",
@@ -354,4 +356,3 @@ export type SetupLabels = (typeof setupLabels)[SetupUiLang];
 export function getSetupLabels(lang: SetupUiLang): SetupLabels {
   return setupLabels[lang] ?? setupLabels.en;
 }
-

@@ -101,13 +101,23 @@ export function LanguagesStep({
                   <p className="text-[11px] text-muted-foreground">
                     {getSetupLabels(uiLang).common.current} {data.cvFiles[lang]}
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => onCvClear(lang)}
-                    className="text-[11px] text-muted-foreground hover:text-foreground"
-                  >
-                    {getSetupLabels(uiLang).common.clear}
-                  </button>
+                  <div className="flex items-center gap-3">
+                    <a
+                      href={data.cvFiles[lang]}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[11px] text-muted-foreground hover:text-foreground"
+                    >
+                      {getSetupLabels(uiLang).common.preview}
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => onCvClear(lang)}
+                      className="text-[11px] text-muted-foreground hover:text-foreground"
+                    >
+                      {getSetupLabels(uiLang).common.clear}
+                    </button>
+                  </div>
                 </div>
               )}
             </div>
@@ -142,13 +152,23 @@ export function LanguagesStep({
               <p className="text-[11px] text-muted-foreground">
                 {getSetupLabels(uiLang).common.current} {data.cvFiles.default}
               </p>
-              <button
-                type="button"
-                onClick={() => onCvClear("default")}
-                className="text-[11px] text-muted-foreground hover:text-foreground"
-              >
-                {getSetupLabels(uiLang).common.clear}
-              </button>
+              <div className="flex items-center gap-3">
+                <a
+                  href={data.cvFiles.default}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[11px] text-muted-foreground hover:text-foreground"
+                >
+                  {getSetupLabels(uiLang).common.preview}
+                </a>
+                <button
+                  type="button"
+                  onClick={() => onCvClear("default")}
+                  className="text-[11px] text-muted-foreground hover:text-foreground"
+                >
+                  {getSetupLabels(uiLang).common.clear}
+                </button>
+              </div>
             </div>
           )}
         </div>
@@ -156,4 +176,3 @@ export function LanguagesStep({
     </div>
   );
 }
-

@@ -75,9 +75,16 @@ export function PersonalInfoStep({
           className="w-full text-xs text-foreground file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-medium file:bg-foreground file:text-background hover:file:opacity-80"
         />
         {data.profileImage && (
-          <p className="mt-1 text-[11px] text-muted-foreground">
-            {labels.currentPrefix} {data.profileImage}
-          </p>
+          <div className="mt-2 flex items-start gap-2">
+            <img
+              src={data.profileImage}
+              alt="Profile preview"
+              className="h-10 w-10 rounded-md border border-border object-cover bg-muted"
+            />
+            <p className="text-[11px] text-muted-foreground break-all">
+              {labels.currentPrefix} {data.profileImage}
+            </p>
+          </div>
         )}
       </FormField>
       <FormField label={labels.googleAnalyticsLabel}>
@@ -97,9 +104,16 @@ export function PersonalInfoStep({
           className="w-full text-xs text-foreground file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-medium file:bg-foreground file:text-background hover:file:opacity-80"
         />
         {data.faviconPath && (
-          <p className="mt-1 text-[11px] text-muted-foreground">
-            {labels.currentPrefix} {data.faviconPath}
-          </p>
+          <div className="mt-2 flex items-start gap-2">
+            <img
+              src={data.faviconPath}
+              alt="Favicon preview"
+              className="h-8 w-8 rounded border border-border object-contain bg-muted p-1"
+            />
+            <p className="text-[11px] text-muted-foreground break-all">
+              {labels.currentPrefix} {data.faviconPath}
+            </p>
+          </div>
         )}
       </FormField>
       <div className="space-y-2">
@@ -124,4 +138,3 @@ export function PersonalInfoStep({
     </div>
   );
 }
-
