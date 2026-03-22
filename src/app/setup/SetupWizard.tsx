@@ -110,6 +110,7 @@ export function SetupWizard() {
   >("idle");
   const [lastSavedAt, setLastSavedAt] = useState<string | null>(null);
   const [uiLang, setUiLang] = useState<SetupUiLang>("en");
+  const [setupToken, setSetupToken] = useState<string>("");
   const containerRef = useRef<HTMLDivElement | null>(null);
   const stepsContainerRef = useRef<HTMLDivElement | null>(null);
   const saveLockRef = useRef(false);
@@ -132,6 +133,18 @@ export function SetupWizard() {
   ];
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
+    try {
+      const token = new URLSearchParams(window.location.search).get("token");
+      if (token) {
+        setSetupToken(token);
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  useEffect(() => {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 8000);
 
@@ -139,6 +152,7 @@ export function SetupWizard() {
       try {
         const res = await fetch("/api/setup", {
           signal: controller.signal,
+          headers: setupToken ? { "x-setup-token": setupToken } : undefined,
         });
         clearTimeout(timeoutId);
         if (!res.ok) {
@@ -211,7 +225,7 @@ export function SetupWizard() {
       clearTimeout(timeoutId);
       controller.abort();
     };
-  }, []);
+  }, [setupToken]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -317,6 +331,7 @@ export function SetupWizard() {
 
         const assetsRes = await fetch("/api/setup-assets", {
           method: "POST",
+          headers: setupToken ? { "x-setup-token": setupToken } : undefined,
           body: assetFormData,
         });
 
@@ -345,7 +360,10 @@ export function SetupWizard() {
 
       const res = await fetch("/api/setup", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...(setupToken ? { "x-setup-token": setupToken } : {}),
+        },
         body: JSON.stringify({
           ...data,
           profileImage,

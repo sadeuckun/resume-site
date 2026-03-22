@@ -8,12 +8,13 @@
     "build": "npm run init-data && next build",
     "build:static": "NEXT_OUTPUT=export npm run build",
     "start": "next start",
+    "audit": "npm audit",
     "lint": "eslint .",
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
     "geist": "^1.7.0",
-    "next": "^15.3.0",
+    "next": "^15.5.14",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },
@@ -26,5 +27,8 @@
     "eslint-config-next": "16.1.6",
     "tailwindcss": "^4.1.0",
     "typescript": "^5.8.0"
+  },
+  "overrides": {
+    "flatted": "^3.4.2"
   }
 }

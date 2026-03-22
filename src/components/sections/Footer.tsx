@@ -1,6 +1,7 @@
 import type { ContactContent, SiteConfig } from "@/lib/types";
 import { MailIcon, HeartIcon, HandshakeIcon } from "@/components/ui/Icons";
 import { SocialIcon } from "@/components/ui/SocialIcon";
+import { toSafeExternalHref } from "@/lib/url";
 
 interface FooterProps {
   content: ContactContent;
@@ -11,6 +12,9 @@ export function Footer({ content, config }: FooterProps) {
   const linkedinLink = config.socialLinks.find(
     (l) => l.platform === "linkedin"
   );
+  const safeEmail = config.email.trim();
+  const hasSafeEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(safeEmail);
+  const safeLinkedinHref = toSafeExternalHref(linkedinLink?.url);
 
   return (
     <footer className="border-t border-border bg-secondary/30">
@@ -22,17 +26,19 @@ export function Footer({ content, config }: FooterProps) {
             {content.heading}
           </p>
           <div className="flex items-center gap-3">
-            <a
-              href={`mailto:${config.email}`}
-              className="relative overflow-hidden inline-flex items-center gap-2 px-4 py-2 text-sm font-medium border border-border rounded-md text-foreground hover:bg-secondary transition-colors"
-            >
-              <HeartIcon className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-foreground/[0.03] pointer-events-none" />
-              <MailIcon />
-              {content.emailLabel}
-            </a>
-            {linkedinLink && (
+            {hasSafeEmail && (
               <a
-                href={linkedinLink.url}
+                href={`mailto:${safeEmail}`}
+                className="relative overflow-hidden inline-flex items-center gap-2 px-4 py-2 text-sm font-medium border border-border rounded-md text-foreground hover:bg-secondary transition-colors"
+              >
+                <HeartIcon className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-foreground/[0.03] pointer-events-none" />
+                <MailIcon />
+                {content.emailLabel}
+              </a>
+            )}
+            {linkedinLink && safeLinkedinHref && (
+              <a
+                href={safeLinkedinHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium bg-primary text-primary-foreground rounded-md hover:opacity-80 transition-opacity"

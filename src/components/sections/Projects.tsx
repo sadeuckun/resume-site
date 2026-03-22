@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/Badge";
 import { ArrowIcon, ExternalLinkIcon } from "@/components/ui/Icons";
 import { MarkdownText } from "@/components/ui/MarkdownText";
 import { fallbackListKey } from "@/lib/listKeys";
+import { toSafeExternalHref } from "@/lib/url";
 
 interface ProjectsProps {
   content: ProjectsContent;
@@ -37,20 +38,25 @@ export function Projects({ content, title }: ProjectsProps) {
             </div>
             {project.links.length > 0 && (
               <div className="flex flex-wrap gap-3 mt-3 pt-3 border-t border-border">
-                {project.links.map((link, linkIndex) => (
-                  <a
-                    key={
-                      link.id ||
-                      fallbackListKey([link.label, link.url], linkIndex)
-                    }
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-[11px] font-medium text-foreground hover:text-muted-foreground transition-colors"
-                  >
-                    {link.label} <ExternalLinkIcon />
-                  </a>
-                ))}
+                {project.links.map((link, linkIndex) => {
+                  const href = toSafeExternalHref(link.url);
+                  if (!href) return null;
+
+                  return (
+                    <a
+                      key={
+                        link.id ||
+                        fallbackListKey([link.label, link.url], linkIndex)
+                      }
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[11px] font-medium text-foreground hover:text-muted-foreground transition-colors"
+                    >
+                      {link.label} <ExternalLinkIcon />
+                    </a>
+                  );
+                })}
               </div>
             )}
           </div>

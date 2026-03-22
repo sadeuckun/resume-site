@@ -1,45 +1,36 @@
 import { NextRequest, NextResponse } from "next/server";
 import { readFileSync, existsSync } from "fs";
 import { join } from "path";
-
-const ALLOWED_SECTIONS = new Set([
-  "hero",
-  "about",
-  "experience",
-  "education",
-  "skills",
-  "projects",
-  "certifications",
-  "contact",
-]);
+import { SECTION_KEY_SET, toSafeLangCode } from "@/lib/validation";
 
 function resolveDataPath(fileParam: string | null): string | null {
   if (!fileParam) {
     return null;
   }
 
-  const cleaned = fileParam.replace(/\.\./g, "").replace(/\\/g, "/");
+  const cleaned = fileParam.replace(/\\/g, "/");
   const parts = cleaned.split("/").filter(Boolean);
+
+  if (parts.includes("..") || parts.some((p) => p.includes("."))) {
+    return null;
+  }
 
   if (parts.length === 1 && parts[0] === "site.config") {
     return join(process.cwd(), "data", "site.config.json");
   }
 
   if (parts.length === 2 && parts[0] === "i18n") {
-    const lang = parts[1];
-    if (!/^[a-z0-9-]+$/i.test(lang)) {
+    const lang = toSafeLangCode(parts[1]);
+    if (!lang) {
       return null;
     }
     return join(process.cwd(), "data", "i18n", `${lang}.json`);
   }
 
   if (parts.length === 3 && parts[0] === "content") {
-    const lang = parts[1];
+    const lang = toSafeLangCode(parts[1]);
     const section = parts[2];
-    if (!/^[a-z0-9-]+$/i.test(lang)) {
-      return null;
-    }
-    if (!ALLOWED_SECTIONS.has(section)) {
+    if (!lang || !SECTION_KEY_SET.has(section)) {
       return null;
     }
     return join(process.cwd(), "data", "content", lang, `${section}.json`);

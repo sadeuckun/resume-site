@@ -1,5 +1,6 @@
 import type { SiteConfig, I18nLabels } from "@/lib/types";
 import { getSiteUrl } from "@/lib/i18n";
+import { toSafeExternalHref } from "@/lib/url";
 
 interface JsonLdProps {
   config: SiteConfig;
@@ -20,7 +21,9 @@ export function JsonLd({ config, lang, labels }: JsonLdProps) {
     image: config.profileImage
       ? `${siteUrl}${config.profileImage}`
       : undefined,
-    sameAs: config.socialLinks.map((l) => l.url),
+    sameAs: config.socialLinks
+      .map((l) => toSafeExternalHref(l.url))
+      .filter((url): url is string => Boolean(url)),
   };
 
   const websiteSchema = {

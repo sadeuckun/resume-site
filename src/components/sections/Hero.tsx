@@ -4,6 +4,7 @@ import { SocialIcon } from "@/components/ui/SocialIcon";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 import { fallbackListKey } from "@/lib/listKeys";
+import { toSafeExternalHref } from "@/lib/url";
 
 interface HeroProps {
   content: HeroContent;
@@ -21,6 +22,7 @@ export function Hero({ content, config, labels, lang }: HeroProps) {
         cvFiles[config.defaultLanguage] ||
         cvFiles.default)) ||
     "";
+  const safeCvHref = toSafeExternalHref(cvHref);
 
   return (
     <header className="pb-5">
@@ -39,9 +41,9 @@ export function Hero({ content, config, labels, lang }: HeroProps) {
               {content.name || config.name}
             </h1>
           <div className="flex items-center gap-2 no-print">
-            {cvHref && (
+            {safeCvHref && (
               <a
-                href={cvHref}
+                href={safeCvHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-3.5 py-1.5 text-xs font-medium bg-primary text-primary-foreground rounded-md hover:opacity-80 transition-opacity"
@@ -65,21 +67,26 @@ export function Hero({ content, config, labels, lang }: HeroProps) {
               }
             />
             <span className="w-px h-4 bg-border" />
-            {config.socialLinks.map((link, index) => (
-              <a
-                key={
-                  link.id ||
-                  fallbackListKey([link.platform, link.url], index)
-                }
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={link.platform}
-                className="text-foreground hover:text-muted-foreground transition-colors"
-              >
-                <SocialIcon platform={link.platform} />
-              </a>
-            ))}
+            {config.socialLinks.map((link, index) => {
+              const href = toSafeExternalHref(link.url);
+              if (!href) return null;
+
+              return (
+                <a
+                  key={
+                    link.id ||
+                    fallbackListKey([link.platform, link.url], index)
+                  }
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={link.platform}
+                  className="text-foreground hover:text-muted-foreground transition-colors"
+                >
+                  <SocialIcon platform={link.platform} />
+                </a>
+              );
+            })}
           </div>
         </div>
       </div>
