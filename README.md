@@ -1,13 +1,12 @@
 # Resume Site
 
-A modern, minimal resume/CV website built with Next.js 15. Fully configurable through JSON files -- no database required. Supports multiple languages, dark/light mode, dynamic PDF export, and deploys anywhere.
+A modern, minimal resume/CV website built with Next.js 15. Fully configurable through JSON files -- no database required. Supports multiple languages, dark/light mode and deploys anywhere.
 
 ## Features
 
 - **No Database Required** -- All content stored in JSON files, easy to edit and version control
 - **Multi-Language** -- Route-based i18n (`/en`, `/tr`, etc.), add any language
 - **Dark / Light Mode** -- System preference detection with manual toggle, no FOUC
-- **PDF Export** -- Dynamic CV generation with smart page break handling (jsPDF)
 - **SEO Optimized** -- JSON-LD structured data, sitemap, robots.txt, Open Graph tags
 - **Security Hardened** -- CSP, HSTS, X-Frame-Options, Permissions-Policy headers
 - **Setup Wizard** -- Interactive first-time setup at `/setup` (dev mode only)
@@ -23,7 +22,6 @@ A modern, minimal resume/CV website built with Next.js 15. Fully configurable th
 | React | 19.x | UI Library |
 | Tailwind CSS | 4.x | Styling |
 | TypeScript | 5.x | Type Safety |
-| jsPDF | 2.x | PDF Generation |
 | DM Sans | - | Primary Font |
 | Geist Mono | - | Monospace Font |
 
@@ -107,6 +105,29 @@ For detailed installation and deployment instructions (including Vercel, GitHub 
   ]
 }
 ```
+
+## Setup Screenshots
+
+### Personal Info
+
+![Personal Info](screenshots/personal-info.png)
+
+### Social Links
+
+![Social Links](screenshots/socials.png)
+
+### Languages and CV Upload
+
+![Languages](screenshots/langs.png)
+
+### Theme
+
+![Theme](screenshots/theme.png)
+
+### Sections
+
+![Sections](screenshots/sections.png)
+
 
 ### Content Files
 

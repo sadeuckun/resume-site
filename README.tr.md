@@ -1,13 +1,12 @@
 # Ozgecmis Sitesi
 
-Next.js 15 ile yapilmis modern, minimal bir ozgecmis/CV websitesi. Tum icerik JSON dosyalarindan yonetilir -- veritabani gerekmez. Coklu dil destegi, karanlik/aydinlik mod, dinamik PDF ciktisi ve her yere deploy edilebilir.
+Next.js 15 ile yapilmis modern, minimal bir ozgecmis/CV websitesi. Tum icerik JSON dosyalarindan yonetilir -- veritabani gerekmez. Coklu dil destegi, karanlik/aydinlik mod ve her yere deploy edilebilir.
 
 ## Ozellikler
 
 - **Veritabani Gerektirmez** -- Tum icerik JSON dosyalarinda saklanir, kolayca duzenlenebilir
 - **Coklu Dil Destegi** -- Rota tabanli i18n (`/en`, `/tr`, vb.), istediginiz dili ekleyin
 - **Karanlik / Aydinlik Mod** -- Sistem tercihini algilar, manuel gecis, FOUC onleme
-- **PDF Ciktisi** -- Akilli sayfa kirilma yonetimi ile dinamik CV olusturma (jsPDF)
 - **SEO Optimizasyonu** -- JSON-LD yapisal veri, sitemap, robots.txt, Open Graph
 - **Guvenlik** -- CSP, HSTS, X-Frame-Options, Permissions-Policy header'lari
 - **Kurulum Sihirbazi** -- `/setup` adresinde interaktif ilk kurulum (sadece dev modunda)
@@ -23,7 +22,6 @@ Next.js 15 ile yapilmis modern, minimal bir ozgecmis/CV websitesi. Tum icerik JS
 | React | 19.x | UI Kutuphanesi |
 | Tailwind CSS | 4.x | Stilleme |
 | TypeScript | 5.x | Tip Guvenligi |
-| jsPDF | 2.x | PDF Olusturma |
 | DM Sans | - | Ana Yazi Tipi |
 | Geist Mono | - | Monospace Yazi Tipi |
 
@@ -107,6 +105,29 @@ Detayli kurulum ve deploy adimlari (Vercel, GitHub Pages, Docker, VPS ve aaPanel
   ]
 }
 ```
+
+## Setup Ekran Goruntuleri
+
+### Kişisel Bilgiler
+
+![Kisisel Bilgiler](screenshots/personal-info.png)
+
+### Sosyal Linkler
+
+![Sosyal Linkler](screenshots/socials.png)
+
+### Diller ve CV Yükleme
+
+![Diller](screenshots/langs.png)
+
+### Tema
+
+![Tema](screenshots/theme.png)
+
+### Bölümler
+
+![Bolumler](screenshots/sections.png)
+
 
 ### Icerik Dosyalari
 
